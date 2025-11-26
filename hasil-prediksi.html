@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hasil Prediksi Tidur Anda • SleepWell AI</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="style/img/logo-sinyal-tenang.png" />
+  <style>
+    :root {
+      --primary: #6751ef;
+      --blue: #2563eb;
+      --background: #f5f7fa;
+      --gray: #eef2fe;
+      --danger: #e11d48;
+      --radius: 20px;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e0e7ff 0%, #f6dfff 100%);
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      color: #23233b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .main-wrapper {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 42px 0 rgba(66,71,112,0.11);
+      max-width: 420px;
+      width: 98vw;
+      padding: 2.2rem 2rem 1.5rem 2rem;
+      margin: 3.3rem 0 2.5rem 0;
+      position: relative;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      justify-content: center;
+      margin-bottom: .3rem;
+    }
+    .logo img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+    }
+    .logo span {
+      font-size: 1.19rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 1.2px;
+    }
+    h2 {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.38rem;
+      color: #23233b;
+      margin-bottom: 1.5rem;
+      letter-spacing: .1px;
+    }
+    .loader {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 1.07rem;
+      margin: 22px 0 13px 0;
+      letter-spacing: 0.3px;
+    }
+    .loader:before {
+      content: "";
+      display: inline-block;
+      width: 23px; height: 23px;
+      border: 3.2px solid #d8d5fa;
+      border-top: 3.2px solid var(--primary);
+      border-radius: 50%;
+      margin-right: 11px;
+      animation: spin 1.1s linear infinite;
+      vertical-align: middle;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    .card {
+      background: var(--gray);
+      border-radius: 15px;
+      box-shadow: 0 2px 12px rgba(103,81,239,0.07);
+      padding: 1.2rem 1.2rem 1rem 1.2rem;
+      margin-bottom: 1.1rem;
+      min-height: 40px;
+      font-size: 1.07rem;
+      color: #3a346b;
+      border: 1.1px solid #e1e4f7;
+      word-break: break-word;
+    }
+    .card ul {
+      margin: 0 0 0 1.1em;
+      padding: 0;
+      font-size: 1.04rem;
+    }
+    .prediction-tips {
+      background: #f9f3ff;
+      color: #564082;
+      border-radius: 11px;
+      padding: .83rem 1.1rem .83rem 1.2rem;
+      font-size: 1.01rem;
+      margin-bottom: 8px;
+      border: 1px solid #ece8ff;
+      box-shadow: 0 1px 6px 0 rgba(120,100,200,0.07);
+    }
+    .cbti-advice {
+      margin: 1.2rem 0 .8rem 0;
+      text-align: center;
+    }
+    .cbti-advice button {
+      margin-top: 4px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: .7rem 1.2rem;
+      border-radius: 9px;
+      font-size: 1.01rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 14px rgba(103,81,239,0.07);
+      transition: background .14s, transform .12s;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cbti-advice button:hover {
+      background: #5043c3;
+      transform: translateY(-1.5px) scale(1.03);
+    }
+    .db-error-msg {
+      color: var(--danger);
+      margin-top: 11px;
+      font-size: .97rem;
+      min-height: 20px;
+      text-align: center;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+    .actions button {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: .68rem 1.3rem;
+      border-radius: 8px;
+      font-size: 1.01rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 1px 8px rgba(66,71,112,0.07);
+      transition: background .15s, transform .12s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .actions button:hover {
+      background: #183d90;
+      transform: scale(1.035);
+    }
+    @media (max-width: 600px) {
+      .main-wrapper {
+        padding: 1.1rem .6rem .7rem .6rem;
+        max-width: 99vw;
+      }
+      .logo img { width: 29px; height: 29px;}
+      .logo span { font-size: 1.02rem;}
+      h2 { font-size: 1.05rem; }
+      .card, .prediction-tips { font-size: .97rem;}
+      .cbti-advice button, .actions button { font-size: .98rem; padding: .57rem 1rem;}
+    }
+  </style>
+</head>
+<body>
+  <div class="main-wrapper">
+    <div class="logo">
+      <img src="style/img/logo-sinyal-tenang.png" alt="Logo SleepWell"/>
+      <span>SleepWell <span style="color:var(--blue)">AI</span></span>
+    </div>
+    <h2>Hasil Prediksi Tidur Anda</h2>
+    <div id="loader" class="loader">⏳ Memproses prediksi, mohon tunggu...</div>
+    <div id="predictionResult" class="card">Memuat...</div>
+    <div id="predictionTips" class="prediction-tips"></div>
+    <div id="cbtiAdvice" class="cbti-advice"></div>
+    <div id="dbErrorMsg" class="db-error-msg"></div>
+    <div class="actions">
+      <button onclick="window.location.href='form-input.html'">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;" viewBox="0 0 24 24"><path d="M12 5v14m7-7H5"/></svg>
+        Input Baru
+      </button>
+      <button onclick="window.location.href='riwayat.html'">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Riwayat
+      </button>
+      <button onclick="window.location.href='main-menu.html'">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        Menu
+      </button>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script>
+    const supabaseUrl = 'https://whszzlmewqonddsrumuy.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indoc3p6bG1ld3FvbmRkc3J1bXV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQxOTMyMDQsImV4cCI6MjA3OTc2OTIwNH0.1sf5B9s90lV5PHnxePelbcSC_fvhAq1LNj45SV36evo';
+    const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+    // (Opsional) Cek Auth login
+    supabase.auth.getUser().then(({ data }) => {
+      if (!data.user) window.location.href = "login-user.html";
+    });
+
+    // Ambil input dari sessionStorage
+    const input = JSON.parse(sessionStorage.getItem('sleep_input') || '{}');
+    if (
+      !input || !input.gender || !input.age || !input.occupation ||
+      !input.bmi_category || !input.Physical_Activity_Level || !input.Stress_Level ||
+      !input.Heart_Rate || !input.Daily_Steps || !input.sleep_data_id
+    ) {
+      document.getElementById('predictionResult').innerHTML =
+        "<span style='color:red;'>Data tidak lengkap, silakan input ulang.</span>";
+      setTimeout(() => { window.location.href = "form-input.html"; }, 2000);
+    } else {
+      // Tampilkan loader
+      document.getElementById('loader').style.display = 'flex';
+      document.getElementById('predictionResult').innerHTML = "";
+      document.getElementById('dbErrorMsg').innerText = "";
+
+      // Panggil API model ML - endpoint BARU
+      fetch("https://ardhi-17-sleep-well-tf.hf.space/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          Gender: input.gender,
+          Age: Number(input.age),
+          Occupation: input.occupation,
+          BMI_Category: input.bmi_category,
+          Physical_Activity_Level: input.Physical_Activity_Level,
+          Stress_Level: input.Stress_Level,
+          Heart_Rate: input.Heart_Rate,
+          Daily_Steps: input.Daily_Steps
+        })
+      })
+      .then(res => res.json())
+      .then(async result => {
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('predictionResult').innerHTML =
+          `<ul>
+            <li><b>Kualitas Tidur:</b> ${result.quality_of_sleep}</li>
+            <li><b>Durasi Tidur:</b> ${parseFloat(result.sleep_duration).toFixed(1)} jam</li>
+            <li><b>Gangguan Tidur:</b> ${result.sleep_disorder}</li>
+          </ul>`;
+
+        // Tips & CBTI dinamis
+        let tips = "", cbtLink = "";
+        const q = Number(result.quality_of_sleep), d = Number(result.sleep_duration), dis = result.sleep_disorder;
+
+        if (dis === "Insomnia" && q <= 5 && d < 6.5) {
+          tips = "Tidur Anda tergolong buruk dengan kemungkinan insomnia akut. Anda butuh intervensi CBT-I intensif, seperti pembatasan waktu di kasur, relaksasi, dan perbaikan rutinitas tidur.";
+          cbtLink = '<button onclick="window.location.href=\'cbti/cbt-insomnia-akut.html\'">Selengkapnya: Panduan CBT-I untuk Insomnia Akut</button>';
+        } else if (dis === "Insomnia" && q <= 5 && d >= 6.5) {
+          tips = "Tidur Anda cukup lama tapi kualitas tetap rendah. Mungkin Anda mengalami insomnia dengan masalah persepsi tidur. Disarankan fokus ke CBT-I kognitif untuk memperbaiki pola pikir tentang tidur.";
+          cbtLink = '<button onclick="window.location.href=\'cbti/cbt-insomnia-kognitif.html\'">Selengkapnya: CBT-I Kognitif untuk Insomnia</button>';
+        } else if (dis === "Insomnia" && q >= 6 && d < 6.5) {
+          tips = "Tidur Anda kurang durasi, meski kualitas cukup baik. Cobalah latihan sleep restriction & stimulus control agar waktu tidur lebih efektif.";
+          cbtLink = '<button onclick="window.location.href=\'cbti/cbt-insomnia-sleeprestriction.html\'">Selengkapnya: CBT-I Sleep Restriction</button>';
+        } else if (dis === "Insomnia" && q >= 6 && d >= 6.5) {
+          tips = "Insomnia Anda mulai terkendali. Fokus pada pemeliharaan pola tidur sehat dan cegah kambuhnya insomnia dengan teknik relaksasi ringan.";
+          cbtLink = '<button onclick="window.location.href=\'cbti/cbt-insomnia-maintenance.html\'">Selengkapnya: CBT-I Maintenance</button>';
+        } else if (dis === "Sleep Apnea" && d < 6.5) {
+          tips = "Anda memiliki risiko sleep apnea dan durasi tidur pendek. Disarankan evaluasi medis, posisi tidur miring, serta menjaga berat badan.";
+          cbtLink = '<button onclick="window.location.href=\'cbti/cbt-apnea-akut.html\'">Selengkapnya: Tips Apnea & Kurang Tidur</button>';
+        } else if (dis === "Sleep Apnea" && d >= 6.5) {
+          tips = "Sleep apnea terdeteksi, namun durasi tidur sudah cukup. Tingkatkan sleep hygiene dan konsultasi ke dokter jika sering terbangun atau mendengkur keras.";
+          cbtLink = '<button onclick="window.location.href=\'cbti/cbt-apnea-sleephygiene.html\'">Selengkapnya: Sleep Hygiene untuk Apnea</button>';
+        } else if (dis === "None" && q <= 5 && d < 6.5) {
+          tips = "Tidur Anda kurang dan kualitasnya rendah, meski tanpa gangguan spesifik. Coba perbaiki sleep hygiene dan lakukan latihan relaksasi sebelum tidur.";
+          cbtLink = '<button onclick="window.location.href=\'cbti/cbt-hygiene-buruk.html\'">Selengkapnya: Hygiene & Relaksasi</button>';
+        } else if (dis === "None" && q >= 8 && d >= 6.5) {
+          tips = "Selamat! Kualitas dan durasi tidur Anda sangat baik. Pertahankan kebiasaan sehat ini agar tetap optimal.";
+          cbtLink = '<button onclick="window.location.href=\'cbti/cbt-pemeliharaan.html\'">Tips Lanjut: Pemeliharaan Tidur Baik</button>';
+        } else if (dis === "None" && q >= 6 && d < 6.5) {
+          tips = "Kualitas tidur Anda cukup baik, tapi durasinya masih kurang. Usahakan untuk tidur sedikit lebih lama dan atur waktu tidur-bangun yang konsisten.";
+          cbtLink = '<button onclick="window.location.href=\'cbti/cbt-tidurpendek.html\'">Tips Menambah Durasi Tidur</button>';
+        } else if (dis === "None" && q <= 5 && d >= 8) {
+          tips = "Durasi tidur Anda berlebihan, tapi kualitasnya rendah (hypersomnia). Evaluasi kebiasaan tidur Anda dan hindari tidur siang terlalu lama.";
+          cbtLink = '<button onclick="window.location.href=\'cbti/cbt-hypersomnia.html\'">CBT-I untuk Hypersomnia</button>';
+        } else {
+          tips = "Untuk hasil tidur Anda, disarankan cek tips umum menjaga pola tidur sehat agar kualitas meningkat.";
+          cbtLink = '<button onclick="window.location.href=\'cbti/cbt-umum.html\'">Selengkapnya: Tips Umum Tidur Sehat</button>';
+        }
+
+        document.getElementById('predictionTips').innerText = tips;
+        document.getElementById('cbtiAdvice').innerHTML = "<br>" + cbtLink;
+
+        // Update hasil ke tabel sleep_data (untuk riwayat)
+        try {
+          const { error: updateError } = await supabase.from("sleep_data").update({
+            quality_of_sleep: result.quality_of_sleep,
+            sleep_duration: result.sleep_duration,
+            sleep_disorder: result.sleep_disorder
+          }).eq("id", input.sleep_data_id);
+
+          if (updateError) {
+            document.getElementById('dbErrorMsg').innerText = "Gagal menyimpan hasil ke riwayat: " + updateError.message;
+          }
+        } catch (errUpdate) {
+          document.getElementById('dbErrorMsg').innerText = "Gagal update database: " + (errUpdate.message || errUpdate);
+        }
+      })
+      .catch(err => {
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('predictionResult').innerHTML = "<span style='color:red;'>Gagal memproses prediksi: " + err + "</span>";
+      });
+    }
+  </script>
+</body>
+</html>
+
